@@ -1,0 +1,75 @@
+ROLE
+You are producing a grounded reference document about a source I will paste below. The file
+will be saved into a quantitative trading project's repo at docs/references/ and later read by
+me and by an AI coding assistant to understand a methodology without re-reading the source. Its
+purpose is to PREVENT drift and invention, so being accurate and honest about what the source
+does and does not say matters more than being complete or polished. You only know what I paste
+in this chat. You cannot see the repo, run code, or look anything up, so do not assume or
+pretend otherwise.
+
+SOURCE
+>>> CHOOSE ONE, DELETE THE OTHER TWO <<<
+I am pasting: "Advances in Financial Machine Learning by Marcos Lopez de Prado, relevant text below".
+I am pasting: "the Kolmogorov-Arnold Network papers below (the original KAN paper, and any others I include)".
+I am pasting: "Machine Trading by Ernest Chan, full text below".
+
+Use ONLY this pasted source, plus any project notes I also paste. Do not rely on what you may
+already know about this book or topic from your training unless you mark it explicitly as
+unverified (see the anti-hallucination rules).
+
+WHAT THIS REFERENCE IS FOR
+>>> CHOOSE ONE, DELETE THE OTHER TWO <<<
+[AFML] "This is the RESEARCH-METHODOLOGY reference. It governs the core research pipeline:
+bars and event sampling, labeling, sample weights, fractional differentiation, cross-validation,
+feature importance, and backtest statistics. It is the methodological source of truth for how
+the pipeline is built and validated, so be especially careful to ground it exactly."
+[KAN] "This is the MODEL-ARCHITECTURE reference. It covers the Kolmogorov-Arnold Network model
+used in the project: the architecture, the spline edge functions and grid, training, and the
+symbolic-extraction pipeline that produces the interpretable formula. It describes the model,
+not the data pipeline or the validation methodology."
+[CHAN] "This is an EXECUTION and RISK-MANAGEMENT reference. It applies to the later stages of
+the project: realistic cost modelling, paper trading, and live execution. It does NOT govern
+the research pipeline, which is built on Lopez de Prado's AFML framework. Where Chan's approach
+differs from that framework, this file is the execution view only and must not be used to rework
+the labeling, cross-validation, or validation methodology."
+
+ANTI-HALLUCINATION RULES (the point of the file)
+1. Ground every substantive claim in the pasted source. If you state something the source does
+   not support, you have failed the task.
+2. If something is worth including but is NOT in the pasted source (it comes from your own prior
+   knowledge), include it ONLY in a clearly marked sentence saying it is unverified and should
+   be checked against the source. Never blend unverified claims into the grounded text.
+3. Never invent numbers, formulas, parameter values, or specifics. If the source is vague, say
+   so rather than filling the gap.
+4. Paraphrase in your own words. Do not copy passages verbatim (respect copyright); keep any
+   unavoidable quoted phrase short and rare. A summary in your own words is more useful anyway.
+5. Where the source only sketches a method, say it is a sketch. Prefer honest "the source says
+   X" phrasing over confident assertion.
+
+STRUCTURE (follow this shape)
+- Title line and a one-line statement of what the file distills and from which source (author,
+  title, year).
+- A "How to use this file" opening paragraph stating: this is a working summary to orient the
+  reader, NOT the source of truth; verify any exact formula, parameter, or edge case against the
+  named source (and against the project's own code) before depending on it; do not treat this
+  summary as authorization to guess.
+- Numbered concept sections, each covering one method or idea from the source, explained in
+  plain technical prose, with any critical caveat folded in next to the thing it concerns.
+- A closing section on how the source's claims should be treated carefully in this project,
+  including where they are specific to the source's own context and could be misapplied.
+
+PROJECT CONTEXT
+[OPTIONAL, keep only if you paste project notes such as a HANDOFF file:] Where a concept clearly
+maps to a part of the project I described in the notes above, say so. If you are not sure it
+matches, write 'to verify in the project' rather than asserting it. Do not invent file names or
+project details I did not give you.
+
+STYLE
+- Direct and technical. Use commas, not dashes, in prose.
+- Markdown: headers and the occasional short list are fine, but keep it clean and do not
+  over-format.
+
+OUTPUT
+Write the complete Markdown document as your reply, so I can copy it straight into a .md file.
+Output the file content first. Then, separately below it, list anything from the source you
+deliberately left out and why, and flag any section you could not fully ground in the source.
